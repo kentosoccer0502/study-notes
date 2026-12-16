@@ -4,9 +4,11 @@ function asteroidCollision(asteroids: number[]): number[] {
     for (let i = 0; i < asteroids.length; i++) {
         let alive = true;
         while (alive && stack.length > 0 && asteroids[i] < 0 && stack.at(-1)! > 0) {
-            if (Math.abs(asteroids[i]) > Math.abs(stack.at(-1)!)) {
+            const top = Math.abs(asteroids[i]);
+            const size = Math.abs(stack.at(-1)!);
+            if (top > size) {
                 stack.pop();
-            } else if (Math.abs(asteroids[i]) === Math.abs(stack.at(-1)!)) {
+            } else if (top === size) {
                 stack.pop();
                 alive = false;
             } else {
